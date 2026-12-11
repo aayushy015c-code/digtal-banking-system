@@ -1,21 +1,34 @@
 package com.banking.account_service.dto;
 
-import com.banking.account_service.entity.AccountStatus;
 import com.banking.account_service.entity.AccountType;
+import jakarta.validation.constraints.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class CreateAccountRequest {
-    private String Id;
-    private String accountNumber;
+
+    @NotBlank(message = "Account holder name is required")
     private String accountHolderName;
+
+    @NotBlank(message = "Email is required")
+    @Email(message = "Invalid email format")
     private String email;
+
+    @NotBlank
+    @Pattern(regexp = "^[6-9]\\d{9}$", message = "Invalid Indian mobile number")
     private String phone;
+
+    @NotNull(message = "Account type is required")
     private AccountType accountType;
-    private AccountStatus status;
-    private BigDecimal balance;
-    private BigDecimal dailyTransactionLimit;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
+
+    @NotNull(message = "Initial deposit is required")
+    @Positive(message = "Initial deposit must be positive")
+    private BigDecimal initialDeposit;
+
 }
