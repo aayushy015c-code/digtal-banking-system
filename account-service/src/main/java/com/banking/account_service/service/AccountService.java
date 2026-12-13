@@ -19,7 +19,7 @@ import java.security.SecureRandom;
 public class AccountService {
 
     private final AccountRepository accountRepository;
-    private final SecureRandom secureRandom;
+    private final SecureRandom secureRandom = new SecureRandom();
 
     public CreateAccountResponse createAccount(CreateAccountRequest createAccountRequest){
         log.info("Creating Account for account : " + createAccountRequest.getEmail());
