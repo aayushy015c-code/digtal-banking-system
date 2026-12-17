@@ -33,6 +33,7 @@ public class FraudDetectionEventConsumer {
         }
 
         catch(Exception e) {
+            log.error("Fraud check failed: {}", e.getMessage());
         }
     }
 }

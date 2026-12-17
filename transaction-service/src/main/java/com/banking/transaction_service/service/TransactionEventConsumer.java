@@ -36,7 +36,7 @@ public class TransactionEventConsumer {
      * Generate OTP and ask user to verify
      * @param payload
      */
-    @KafkaListener(topics = "verificaton.required")
+    @KafkaListener(topics = "verification.required")
     public void consumeVerificationRequired(
             @Payload Map<String, Object> payload) {
 
@@ -74,7 +74,7 @@ public class TransactionEventConsumer {
 
             // Notify user
             Map<String, Object> otpEvent = new HashMap<>();
-            otpEvent.put("transaction[d", transactionId);
+            otpEvent.put("transactionId", transactionId);
             otpEvent.put("accountNumber", accountNumber);
             otpEvent.put("reason", reason);
             otpEvent.put("otp", otp);

@@ -29,8 +29,6 @@ public class FraudDetectionService {
     private final KafkaTemplate<String, Object> kafkaTemplate;
     private final RedisTemplate<String, String> redisTemplate;   // resolves to StringRedisTemplate (plain-text values, so INCR works)
 
-    // FIXME: final + @RequiredArgsConstructor puts this in the constructor without @Value,
-    //        so startup fails ("required a bean of type 'int'"). Remove final or use @ConfigurationProperties.
     @Value("${fraud.max-transactions-per-minute}")
     private int maxTransactionsPerMinute;
 
